@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Cancel in-progress runs on the same ref (saves CF Pages build minutes downstream)
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Type-check, lint, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    # Pin permissions to least privilege
+    permissions:
+      contents: read
+
+    env:
+      # github.sha is GitHub-provided (deterministic SHA1), never user-controlled
+      COMMIT_SHA: ${{ github.sha }}
+      NEXT_PUBLIC_GARDEN_URL: https://garden.coe.sargvision.ai
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Type-check
+        run: npx tsc --noEmit
+
+      - name: Lint
+        run: npm run lint --if-present
+
+      - name: Build (static export)
+        run: npm run build
+
+      - name: Verify output
+        run: |
+          test -d out || (echo "::error::No ./out — did next.config emit static export?" && exit 1)
+          test -f out/index.html || (echo "::error::No out/index.html" && exit 1)
+          test -f out/press/DPR-v1.0.pdf || (echo "::error::DPR PDF missing from out/" && exit 1)
+          test -f out/dpr/executive-summary.pdf || (echo "::error::Executive Summary missing from out/" && exit 1)
+          echo "Build outputs verified"
+          du -sh out
+
+      - name: Upload build artifact (PR previews only)
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: coe-build-${{ env.COMMIT_SHA }}
+          path: out/
+          retention-days: 7
+          if-no-files-found: error

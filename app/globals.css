@@ -1,0 +1,168 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ============================================================
+   Bengal Civic v2 — design tokens (Saffron + Maroon)
+   SARGVISION AI Centre of Excellence for Eastern India
+   Inauguration site — North Bengal
+   Locked per DPR v1.0 (May 2026)
+   ============================================================ */
+
+@theme {
+  /* Primary — Saffron (institutional Indian + culturally Bengali) */
+  --color-saffron-900: #A7461A;   /* primary institutional accent */
+  --color-saffron-700: #E87722;   /* rule lines, callout borders, data accent */
+  --color-saffron-500: #F4A05E;   /* subtle highlight */
+  --color-saffron-100: #FBE3CE;
+
+  /* Secondary — Maroon (Calcutta-scholarly, bhadralok register) */
+  --color-maroon-900: #4C0F0F;    /* display type, voice colour, dark grounds */
+  --color-maroon-700: #6F1D1B;    /* secondary display */
+  --color-maroon-500: #8C2D2A;
+
+  /* Neutrals */
+  --color-paper:    #FAF6EE;      /* warm paper — the page itself */
+  --color-paper-100: #F2EDDE;
+  --color-paper-200: #E8E0CC;
+  --color-ink-900:  #1A1814;      /* body text */
+  --color-ink-600:  #4A4540;
+  --color-ink-400:  #8A857C;
+  --color-ink-300:  #B0AB9E;      /* hairline rules, micro-borders */
+  --color-ink-200:  #D6D1C5;
+  --color-ink-050:  #EFEAE0;
+
+  /* Semantic */
+  --color-positive: #138808;      /* India-green — confirmations, status */
+  --color-caution:  #C49544;
+  --color-critical: #6F1D1B;
+
+  /* Typography — bilingual locked */
+  --font-spectral:    'Spectral', 'Source Serif 4', 'EB Garamond', serif;
+  --font-source-serif:'Source Serif 4', 'EB Garamond', Georgia, serif;
+  --font-noto-bengali:'Noto Serif Bengali', 'Source Serif 4', serif;
+  --font-inter:       'Inter', system-ui, sans-serif;
+  --font-plex-mono:   'IBM Plex Mono', 'JetBrains Mono', monospace;
+
+  /* Type-scale — modular 1.250 */
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.25rem;
+  --text-2xl:  1.5rem;
+  --text-3xl:  1.875rem;
+  --text-4xl:  2.25rem;
+  --text-5xl:  3rem;
+  --text-6xl:  3.75rem;
+  --text-7xl:  4.5rem;
+  --text-8xl:  6rem;
+  --text-9xl:  8rem;
+
+  /* Spacing — 8-pt grid + 4-pt half-steps */
+  --spacing-1:  4px;  --spacing-2:  8px;  --spacing-3:  12px;  --spacing-4:  16px;
+  --spacing-5:  20px; --spacing-6:  24px; --spacing-8:  32px;  --spacing-10: 40px;
+  --spacing-12: 48px; --spacing-16: 64px; --spacing-20: 80px;  --spacing-24: 96px;
+  --spacing-32: 128px; --spacing-40: 160px; --spacing-48: 192px;
+
+  /* Motion */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-silk:      cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-snap:      cubic-bezier(0.35, 0.2, 0.14, 0.95);
+  --duration-micro: 200ms;
+  --duration-ui:    400ms;
+  --duration-hero:  1200ms;
+  --duration-silk:  1800ms;
+}
+
+/* ============================================================
+   Base — institutional reading defaults
+   ============================================================ */
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink-900);
+  font-family: var(--font-source-serif);
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink-900);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-spectral);
+  color: var(--color-maroon-900);
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  line-height: 1.08;
+  font-weight: 600;
+}
+
+p { text-wrap: pretty; max-width: 68ch; }
+
+[lang="bn"] {
+  font-family: var(--font-noto-bengali);
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+::selection { background: var(--color-saffron-900); color: var(--color-paper); }
+
+:focus-visible {
+  outline: 2px solid var(--color-saffron-900);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Editorial helpers */
+.editorial-lede {
+  font-family: var(--font-spectral);
+  font-style: italic;
+  font-size: 1.375rem;
+  line-height: 1.45;
+  color: var(--color-ink-600);
+  max-width: 36ch;
+}
+.kicker {
+  font-family: var(--font-inter);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--color-saffron-900);
+  text-transform: uppercase;
+}
+.rule-saffron {
+  height: 1px;
+  background: var(--color-saffron-700);
+  border: none;
+}
+
+/* ============================================================
+   Accessibility — reduced motion (institutional public-sector floor)
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  /* Keep transform/opacity transitions zeroed (the big motion) — but preserve
+     short color/background-color transitions so links and buttons retain
+     affordance feedback. */
+  *, *::before, *::after {
+    transition: color 180ms ease-out, background-color 180ms ease-out,
+                border-color 180ms ease-out, fill 180ms ease-out,
+                stroke 180ms ease-out, opacity 180ms ease-out !important;
+  }
+}
+
+/* Print fallback */
+@media print {
+  *, *::before, *::after { animation: none !important; transition: none !important; transform: none !important; }
+  html, body { background: white; color: black; }
+}
